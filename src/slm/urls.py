@@ -102,11 +102,10 @@ class StationConverter:
 
 
 class DateTimeConverter:
-    regex = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[.]\d{3,6}"
+    regex = r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[.]\d{3,6})?(?:[+-]\d{2}:\d{2})?"
     placeholder = "2022-06-20T01:49:04.566687"
 
     def to_python(self, value: str) -> datetime:
-        print(value)
         return datetime.fromisoformat(value)
 
     def to_url(self, value: datetime) -> str:

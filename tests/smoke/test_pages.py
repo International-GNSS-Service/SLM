@@ -127,12 +127,9 @@ def test_edit_sections_render_proposed(client_for, editor, proposed_site, sectio
 
 
 def test_review_at_epoch(client_for, moderator, published_site):
-    # NOTE: DateTimeConverter.to_url emits a "+00:00" suffix for aware
-    # datetimes which its own regex rejects, so reverse() with the datetime
-    # itself fails - pass the naive string form the regex expects.
-    epoch = published_site.last_publish.strftime("%Y-%m-%dT%H:%M:%S.%f")
     response = get(
-        client_for(moderator), reverse("slm:review", args=[published_site.name, epoch])
+        client_for(moderator),
+        reverse("slm:review", args=[published_site.name, published_site.last_publish]),
     )
     assert response.status_code == 200
 
